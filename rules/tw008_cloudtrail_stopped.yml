@@ -1,0 +1,18 @@
+title: CloudTrail logging stopped or deleted
+id: tw008_cloudtrail_stopped
+status: experimental
+description: ThreatWatch detection-as-code rule (Sigma-style) for AWS CloudTrail.
+author: Siva Ragavendra Kandula
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  selection:
+    eventName:\n      - StopLogging\n      - DeleteTrail
+  condition: selection
+level: critical
+tags:
+  - attack.defense_evasion
+  - attack.t1562.001
+falsepositives:
+  - See docs/triage-playbook.md for rule-specific false-positive notes.

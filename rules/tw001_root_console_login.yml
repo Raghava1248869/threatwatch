@@ -1,0 +1,18 @@
+title: Root console login
+id: tw001_root_console_login
+status: experimental
+description: ThreatWatch detection-as-code rule (Sigma-style) for AWS CloudTrail.
+author: Siva Ragavendra Kandula
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  selection:
+    eventName: ConsoleLogin\n    userIdentity.type: Root
+  condition: selection
+level: critical
+tags:
+  - attack.persistence
+  - attack.t1078.004
+falsepositives:
+  - See docs/triage-playbook.md for rule-specific false-positive notes.

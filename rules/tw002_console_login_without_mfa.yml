@@ -1,0 +1,18 @@
+title: Console login without MFA
+id: tw002_console_login_without_mfa
+status: experimental
+description: ThreatWatch detection-as-code rule (Sigma-style) for AWS CloudTrail.
+author: Siva Ragavendra Kandula
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  selection:
+    eventName: ConsoleLogin\n    additionalEventData.MFAUsed: 'No'
+  condition: selection
+level: high
+tags:
+  - attack.initial_access
+  - attack.t1078.004
+falsepositives:
+  - See docs/triage-playbook.md for rule-specific false-positive notes.

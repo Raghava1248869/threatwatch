@@ -1,0 +1,18 @@
+title: Failed console login burst
+id: tw003_failed_login_burst
+status: experimental
+description: ThreatWatch detection-as-code rule (Sigma-style) for AWS CloudTrail.
+author: Siva Ragavendra Kandula
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  selection:
+    eventName: ConsoleLogin\n    responseElements.ConsoleLogin: Failure
+  condition: selection
+level: high
+tags:
+  - attack.credential_access
+  - attack.t1110
+falsepositives:
+  - See docs/triage-playbook.md for rule-specific false-positive notes.

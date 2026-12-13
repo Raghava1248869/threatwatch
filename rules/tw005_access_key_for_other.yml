@@ -1,0 +1,18 @@
+title: Access key created for another user
+id: tw005_access_key_for_other
+status: experimental
+description: ThreatWatch detection-as-code rule (Sigma-style) for AWS CloudTrail.
+author: Siva Ragavendra Kandula
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  selection:
+    eventName: CreateAccessKey
+  condition: selection
+level: high
+tags:
+  - attack.persistence
+  - attack.t1098.001
+falsepositives:
+  - See docs/triage-playbook.md for rule-specific false-positive notes.

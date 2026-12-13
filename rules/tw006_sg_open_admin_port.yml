@@ -1,0 +1,18 @@
+title: Security group open to internet on admin port
+id: tw006_sg_open_admin_port
+status: experimental
+description: ThreatWatch detection-as-code rule (Sigma-style) for AWS CloudTrail.
+author: Siva Ragavendra Kandula
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  selection:
+    eventName: AuthorizeSecurityGroupIngress
+  condition: selection
+level: high
+tags:
+  - attack.defense_evasion
+  - attack.t1562.007
+falsepositives:
+  - See docs/triage-playbook.md for rule-specific false-positive notes.
